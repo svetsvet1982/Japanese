@@ -52,7 +52,7 @@
 | hanshutsu | 搬出 | はんしゅつ | 반출 | 2 |
 | hatsugenyoushi | 発言要旨 | はつげんようし | 발언 요지 | 2 |
 | hibaku | 被爆 | ひばく | 피폭 | 8 |
-| hibakunisei | 被爆二世 | ひばくにせい | 피폭 2세 | 10 |
+| hibakusha | 被爆者 | ひばくしゃ | 피폭자 | 10 |
 | hikakusangensoku | 非核三原則 | ひかくさんげんそく | 비핵 3원칙 | 7, 8 |
 | hikoukai | 非公開 | ひこうかい | 비공개 | 3 |
 | hissekikantei | 筆跡鑑定 | ひっせきかんてい | 필적 감정 | 13 |
