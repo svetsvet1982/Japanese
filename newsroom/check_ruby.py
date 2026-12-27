@@ -8,6 +8,10 @@ tagger = Tokenizer()
 def hira(s):
     return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
 
+NAMES = {"みずの","むらせ","しらいし","おおき","さえき","たかだ","のむら","はせべ","つるた","こんどう",
+         "かたぎり","ないとう","もりかわ","おおば","くろかわ","みやさか","かしわぎ","かじわら","かみや",
+         "はやかわ","ゆか","きたはま","かこうちょう","ほうそう"}
+
 def suspects(line):
     plain, marks, last = "", [], 0
     for m in re.finditer(r"\{([^}]*)\}", line):
@@ -31,10 +35,14 @@ def suspects(line):
                 read += k
                 if e2 >= end:
                     # 루비가 토큰 중간에 달린 경우(送り仮名)도 허용
-                    if read == hira(yomi) or (e2 > end and read.startswith(hira(yomi))):
+                    y = hira(yomi)
+                    head = plain[spans[i][0]:end]
+                    prefix = read[:-len(y)] if read.endswith(y) else None
+                    if (read == y or (e2 > end and y in read)
+                            or (prefix is not None and head.startswith(prefix))):
                         ok = True
                     break
-        if not ok:
+        if not ok and yomi not in NAMES:
             yield plain[max(0, end - 6):end], yomi
 
 for p in sys.argv[1:]:
