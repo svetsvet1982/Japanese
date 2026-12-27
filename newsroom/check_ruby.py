@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """후리가나 의심 목록. 형태소 분석기 읽기와 다른 {よみ}를 출력(오탐 있음, 사람이 판단).
-필요: pip install fugashi unidic-lite"""
+필요: pip install janome"""
 import re, sys, pathlib
-from fugashi import Tagger
-tagger = Tagger()
+from janome.tokenizer import Tokenizer
+tagger = Tokenizer()
 
 def hira(s):
     return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
@@ -16,9 +16,9 @@ def suspects(line):
         last = m.end()
     plain += line[last:]
     spans, pos = [], 0
-    for w in tagger(plain):
+    for w in tagger.tokenize(plain):
         pos = plain.index(w.surface, pos)
-        kana = getattr(w.feature, "kana", None) or w.surface
+        kana = w.reading if w.reading != "*" else w.surface
         spans.append((pos, pos + len(w.surface), hira(kana)))
         pos += len(w.surface)
     for end, yomi in marks:
